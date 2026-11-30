@@ -1,0 +1,13 @@
+{
+  "name": "teamup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TeamUp - Student Project Collaboration Platform",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "seed": "npm --prefix backend run seed",
+    "test:backend": "npm --prefix backend test"
+  }
+}

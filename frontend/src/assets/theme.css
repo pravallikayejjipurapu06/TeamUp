@@ -1,0 +1,210 @@
+:root {
+  --tu-primary: #1d4ed8;
+  --tu-primary-dark: #1e40af;
+  --tu-primary-light: #eff6ff;
+  --tu-accent: #2563eb;
+  --tu-sky: #dbeafe;
+  --tu-bg: #f4f7fc;
+  --tu-surface: #ffffff;
+  --tu-border: #e2e8f0;
+  --tu-text: #0f172a;
+  --tu-muted: #64748b;
+  --tu-sidebar-width: 260px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--tu-bg);
+  color: var(--tu-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.tu-sidebar {
+  width: var(--tu-sidebar-width);
+  background: linear-gradient(180deg, #0f296e 0%, #1e40af 60%, #1d4ed8 100%);
+  color: #ffffff;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 1030;
+  transition: transform 0.25s ease;
+}
+
+.tu-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.68rem 1rem;
+  border-radius: 0.65rem;
+  color: rgba(255, 255, 255, 0.84);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.93rem;
+  transition: all 0.15s ease;
+}
+
+.tu-sidebar-link:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.tu-sidebar-link.active {
+  background-color: #ffffff;
+  color: var(--tu-primary-dark);
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+.tu-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tu-topbar {
+  background-color: var(--tu-surface);
+  border-bottom: 1px solid var(--tu-border);
+  padding: 0.85rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.tu-card {
+  background: var(--tu-surface);
+  border: 1px solid var(--tu-border);
+  border-radius: 0.9rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tu-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(30, 64, 175, 0.08);
+  border-color: #bfdbfe;
+}
+
+.tu-stat-card {
+  border-left: 4px solid var(--tu-primary);
+}
+
+.tu-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 700;
+  color: #ffffff;
+  flex-shrink: 0;
+  user-select: none;
+  overflow: hidden;
+}
+
+.tu-skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--tu-primary-light);
+  color: var(--tu-primary-dark);
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 0.22rem 0.68rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.tu-interest-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: #f8fafc;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 0.22rem 0.68rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.tu-progress {
+  height: 8px;
+  border-radius: 999px;
+  background-color: #e2e8f0;
+  overflow: hidden;
+}
+
+.tu-progress .progress-bar {
+  background: linear-gradient(90deg, #2563eb, #1d4ed8);
+}
+
+.tu-chat-box {
+  height: 430px;
+  overflow-y: auto;
+  background-color: #f8fafc;
+  border: 1px solid var(--tu-border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.tu-msg-bubble {
+  max-width: 78%;
+  padding: 0.65rem 0.95rem;
+  border-radius: 0.85rem;
+  font-size: 0.92rem;
+}
+
+.tu-msg-own {
+  background-color: var(--tu-primary);
+  color: #ffffff;
+  border-bottom-right-radius: 0.2rem;
+}
+
+.tu-msg-other {
+  background-color: #ffffff;
+  color: var(--tu-text);
+  border: 1px solid var(--tu-border);
+  border-bottom-left-radius: 0.2rem;
+}
+
+.tu-msg-announcement {
+  background-color: #eff6ff;
+  border: 1px solid #93c5fd;
+  color: #1e3a8a;
+}
+
+.tu-auth-bg {
+  min-height: 100vh;
+  background: radial-gradient(circle at top right, #dbeafe 0%, #f8fafc 45%, #eff6ff 100%);
+}
+
+@media (max-width: 991.98px) {
+  .tu-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+  }
+  .tu-sidebar.show {
+    transform: translateX(0);
+  }
+  .tu-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 1025;
+  }
+}
